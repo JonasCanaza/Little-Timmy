@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://8fidmrjrf2h2"]
+
+[ext_resource type="PackedScene" uid="uid://bcnc4311fuknx" path="res://scenes/UI/MenuBackground.tscn" id="1_fxrwc"]
+[ext_resource type="PackedScene" uid="uid://c4c7rqwfgf0pb" path="res://scenes/UI/Menu.tscn" id="2_qpfpi"]
+[ext_resource type="PackedScene" uid="uid://bdqueap8yi5wl" path="res://scenes/UI/SelectLevel.tscn" id="3_ayulh"]
+[ext_resource type="PackedScene" uid="uid://fataobavs07i" path="res://scenes/UI/Settings.tscn" id="4_qpfpi"]
+[ext_resource type="AudioStream" uid="uid://b7k3y5sh8weqb" path="res://sound/Music/menu.ogg" id="5_rkgs0"]
+
+[node name="MainMenu" type="Node2D"]
+
+[node name="MenuBackground" parent="." instance=ExtResource("1_fxrwc")]
+z_index = -5
+position = Vector2(640, 360)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+size_flags_horizontal = 4
+color = Color(0.022477638, 0, 0.53518146, 0.15686275)
+
+[node name="Menu" parent="." instance=ExtResource("2_qpfpi")]
+metadata/_edit_use_anchors_ = true
+
+[node name="SelectLevel" parent="." instance=ExtResource("3_ayulh")]
+visible = false
+
+[node name="Settings" parent="." instance=ExtResource("4_qpfpi")]
+visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_rkgs0")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

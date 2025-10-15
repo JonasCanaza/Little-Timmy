@@ -1,0 +1,132 @@
+[gd_scene load_steps=13 format=3 uid="uid://fataobavs07i"]
+
+[ext_resource type="Script" uid="uid://c3wqyb6pc1cx3" path="res://scenes/UI/Settings.gd" id="1_ks2vq"]
+[ext_resource type="FontFile" uid="uid://k6x6nklpckjk" path="res://resources/Font/Playgum.ttf" id="1_q4o7v"]
+[ext_resource type="Texture2D" uid="uid://bondxc0rdnjr0" path="res://resources/Button/normalButton.png" id="2_ks2vq"]
+[ext_resource type="Texture2D" uid="uid://5tnn220x844y" path="res://resources/Button/pressedButton.png" id="3_1hw8f"]
+[ext_resource type="Texture2D" uid="uid://dsyegvchduoq4" path="res://resources/Button/hoverButton.png" id="4_hat0o"]
+[ext_resource type="AudioStream" uid="uid://b7uk23lnxxlga" path="res://sound/SFX/Button/pressed.ogg" id="5_ok1u1"]
+[ext_resource type="AudioStream" uid="uid://gbfjl6wynaa" path="res://sound/SFX/Button/hover.ogg" id="6_vvtyw"]
+[ext_resource type="Script" uid="uid://dgd31040u6oi5" path="res://scenes/UI/Audio.gd" id="8_1hw8f"]
+
+[sub_resource type="Theme" id="Theme_u04k5"]
+default_font = ExtResource("1_q4o7v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_myod3"]
+texture = ExtResource("2_ks2vq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykg1i"]
+texture = ExtResource("3_1hw8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ao8i7"]
+texture = ExtResource("4_hat0o")
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ks2vq")
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(250, 75)
+layout_mode = 0
+offset_left = 490.0
+offset_top = 630.0
+offset_right = 790.0
+offset_bottom = 705.0
+focus_mode = 0
+theme = SubResource("Theme_u04k5")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxTexture_myod3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ykg1i")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ao8i7")
+text = "Back"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ok1u1")
+bus = &"SFX"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_vvtyw")
+bus = &"SFX"
+
+[node name="Audio" type="VBoxContainer" parent="." node_paths=PackedStringArray("masterSlider", "musicSlider", "sfxSlider")]
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 0
+offset_left = 140.0
+offset_right = 1157.0
+offset_bottom = 600.0
+theme_override_constants/separation = 50
+alignment = 1
+script = ExtResource("8_1hw8f")
+masterSlider = NodePath("Master/Master")
+musicSlider = NodePath("Music/Music")
+sfxSlider = NodePath("SFX/SFX")
+
+[node name="Label" type="Label" parent="Audio"]
+custom_minimum_size = Vector2(1000, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_q4o7v")
+theme_override_font_sizes/font_size = 100
+text = "Audio"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Master" type="HBoxContainer" parent="Audio"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Label" type="Label" parent="Audio/Master"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_q4o7v")
+theme_override_font_sizes/font_size = 48
+text = "Master"
+
+[node name="Master" type="HSlider" parent="Audio/Master"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+
+[node name="Music" type="HBoxContainer" parent="Audio"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Label" type="Label" parent="Audio/Music"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_q4o7v")
+theme_override_font_sizes/font_size = 48
+text = "Music"
+
+[node name="Music" type="HSlider" parent="Audio/Music"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+
+[node name="SFX" type="HBoxContainer" parent="Audio"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Label" type="Label" parent="Audio/SFX"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_q4o7v")
+theme_override_font_sizes/font_size = 48
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="Audio/SFX"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0

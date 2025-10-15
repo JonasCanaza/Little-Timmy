@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7cdkakafe487"]
+
+[ext_resource type="PackedScene" uid="uid://b3gn2cdjo4meq" path="res://scenes/entities/Player.tscn" id="1_d7gb8"]
+[ext_resource type="Script" uid="uid://5a6yjk7fgd00" path="res://scenes/screens/GameplayScreen.gd" id="1_ggd7f"]
+[ext_resource type="PackedScene" uid="uid://7fqof4c5qojo" path="res://scenes/entities/Food.tscn" id="2_yog3i"]
+[ext_resource type="Script" uid="uid://pw3sa43cul8h" path="res://scenes/ui/PauseMenu.gd" id="4_gc3a2"]
+[ext_resource type="PackedScene" uid="uid://db6ihhjbmf3r0" path="res://scenes/ui/PauseMenu.tscn" id="4_uv2db"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7gb8"]
+size = Vector2(1318.5, 111)
+
+[node name="GameplayScreen" type="Node2D"]
+script = ExtResource("1_ggd7f")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 524.0
+offset_top = 382.0
+offset_right = 673.0
+offset_bottom = 405.0
+text = "GAMEPLAY SCREEN"
+
+[node name="Player" parent="." instance=ExtResource("1_d7gb8")]
+position = Vector2(640, 518)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 3.0
+
+[node name="PauseMenu" parent="Player/Camera2D" instance=ExtResource("4_uv2db")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+script = ExtResource("4_gc3a2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(639, 680)
+shape = SubResource("RectangleShape2D_d7gb8")
+
+[node name="Food" parent="." instance=ExtResource("2_yog3i")]
+position = Vector2(269, 498)
+
+[node name="Food2" parent="." instance=ExtResource("2_yog3i")]
+position = Vector2(411, 552)

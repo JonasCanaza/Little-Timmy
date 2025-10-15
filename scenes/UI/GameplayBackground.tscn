@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0nobcgp2k1li"]
+
+[ext_resource type="Texture2D" uid="uid://bpe57xr5k7dl8" path="res://resources/Background/sunny-mountains-sky.png" id="1_w786g"]
+[ext_resource type="Texture2D" uid="uid://bcsxosawywkbw" path="res://resources/Background/sunny-mountains-far-back.png" id="2_4dfe7"]
+[ext_resource type="Texture2D" uid="uid://bl0cf0i2fxax0" path="res://resources/Background/sunny-mountains-hills.png" id="3_xrp6h"]
+
+[node name="GameplayBackground" type="Node2D"]
+
+[node name="BgFather" type="Parallax2D" parent="."]
+scroll_scale = Vector2(-0.05, -0.35)
+scroll_offset = Vector2(0, 20)
+repeat_size = Vector2(1280, 0)
+repeat_times = 15
+follow_viewport = false
+
+[node name="Background" type="Sprite2D" parent="BgFather"]
+z_index = -150
+position = Vector2(0, -400)
+scale = Vector2(5, 5)
+texture = ExtResource("1_w786g")
+
+[node name="BgMedium" type="Parallax2D" parent="."]
+scroll_scale = Vector2(-0.08, -0.3)
+repeat_size = Vector2(1280, 0)
+repeat_times = 15
+follow_viewport = false
+
+[node name="Background" type="Sprite2D" parent="BgMedium"]
+z_index = -140
+position = Vector2(0, -200)
+scale = Vector2(5, 5)
+texture = ExtResource("2_4dfe7")
+
+[node name="BgLow" type="Parallax2D" parent="."]
+scroll_scale = Vector2(-0.1, -0.25)
+repeat_size = Vector2(1280, 0)
+repeat_times = 15
+follow_viewport = false
+
+[node name="Background" type="Sprite2D" parent="BgLow"]
+z_index = -130
+scale = Vector2(5, 5)
+texture = ExtResource("3_xrp6h")

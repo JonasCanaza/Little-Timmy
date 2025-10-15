@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1ru2fi05md4a"]
+
+[ext_resource type="PackedScene" uid="uid://b0nobcgp2k1li" path="res://scenes/UI/GameplayBackground.tscn" id="1_s4juc"]
+
+[node name="LogoScene" type="Node2D"]
+
+[node name="GameplayBackground" parent="." instance=ExtResource("1_s4juc")]
+position = Vector2(997, 165)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -50
+custom_minimum_size = Vector2(1280, 720)
+offset_left = -350.0
+offset_top = -1257.0
+offset_right = 5249.0
+offset_bottom = 1194.0
+color = Color(0.26666668, 0.28627452, 0.4117647, 0.43137255)

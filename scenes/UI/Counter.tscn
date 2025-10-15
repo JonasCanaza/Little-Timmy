@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpj81g41sfe7l"]
+
+[ext_resource type="Script" uid="uid://c3lo77fnf5sag" path="res://scenes/UI/Counter.gd" id="1_7f6wp"]
+[ext_resource type="Texture2D" uid="uid://cv4onrn70nupi" path="res://resources/Fruit/Apple.png" id="1_yxscl"]
+[ext_resource type="FontFile" uid="uid://k6x6nklpckjk" path="res://resources/Font/Playgum.ttf" id="3_pbfwq"]
+
+[node name="Counter" type="CanvasLayer"]
+script = ExtResource("1_7f6wp")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(150, 50)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -345.0
+offset_right = 75.0
+offset_bottom = -295.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 50.0
+alignment = 1
+
+[node name="Apple" type="Sprite2D" parent="ColorRect/HBoxContainer"]
+position = Vector2(21.250002, 24.958336)
+scale = Vector2(3.4583337, 3.4583335)
+texture = ExtResource("1_yxscl")
+
+[node name="Label" type="Label" parent="ColorRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_pbfwq")
+theme_override_font_sizes/font_size = 30
+text = "0 / 0"
+vertical_alignment = 1

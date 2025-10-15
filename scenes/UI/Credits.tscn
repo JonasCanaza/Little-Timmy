@@ -1,0 +1,53 @@
+[gd_scene load_steps=12 format=3 uid="uid://7rpc70ucd8mu"]
+
+[ext_resource type="Script" uid="uid://d0xml7w2m13g4" path="res://scenes/UI/Credits.gd" id="1_123la"]
+[ext_resource type="FontFile" uid="uid://k6x6nklpckjk" path="res://resources/Font/Playgum.ttf" id="2_yq1d8"]
+[ext_resource type="Texture2D" uid="uid://bondxc0rdnjr0" path="res://resources/Button/normalButton.png" id="3_g3a5t"]
+[ext_resource type="Texture2D" uid="uid://5tnn220x844y" path="res://resources/Button/pressedButton.png" id="4_vl0aj"]
+[ext_resource type="Texture2D" uid="uid://dsyegvchduoq4" path="res://resources/Button/hoverButton.png" id="5_a6765"]
+[ext_resource type="AudioStream" uid="uid://b7uk23lnxxlga" path="res://sound/SFX/Button/pressed.ogg" id="6_svnrr"]
+[ext_resource type="AudioStream" uid="uid://gbfjl6wynaa" path="res://sound/SFX/Button/hover.ogg" id="7_7avyr"]
+
+[sub_resource type="Theme" id="Theme_vhthp"]
+default_font = ExtResource("2_yq1d8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sh3q5"]
+texture = ExtResource("3_g3a5t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcpqa"]
+texture = ExtResource("4_vl0aj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8juw"]
+texture = ExtResource("5_a6765")
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_123la")
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(250, 75)
+layout_mode = 0
+offset_left = 490.0
+offset_top = 630.0
+offset_right = 790.0
+offset_bottom = 705.0
+focus_mode = 0
+theme = SubResource("Theme_vhthp")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxTexture_sh3q5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gcpqa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l8juw")
+text = "Back"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_svnrr")
+bus = &"SFX"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_7avyr")
+bus = &"SFX"

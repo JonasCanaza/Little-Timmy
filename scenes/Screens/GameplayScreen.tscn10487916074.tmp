@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7cdkakafe487"]
+
+[ext_resource type="PackedScene" uid="uid://b3gn2cdjo4meq" path="res://scenes/entities/Player.tscn" id="1_d7gb8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gwk8"]
+size = Vector2(1419.5, 45)
+
+[node name="GameplayScreen" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 524.0
+offset_top = 382.0
+offset_right = 673.0
+offset_bottom = 405.0
+text = "GAMEPLAY SCREEN"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(637.25, 616)
+shape = SubResource("RectangleShape2D_7gwk8")
+
+[node name="Player" parent="." instance=ExtResource("1_d7gb8")]
+position = Vector2(311, 429)

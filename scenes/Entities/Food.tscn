@@ -1,0 +1,152 @@
+[gd_scene load_steps=23 format=3 uid="uid://7fqof4c5qojo"]
+
+[ext_resource type="Script" uid="uid://dt3ulgcxsuc0d" path="res://scenes/Entities/Food.gd" id="1_qgvx4"]
+[ext_resource type="Texture2D" uid="uid://wbr4dyo8v1gu" path="res://resources/Fruit/Apples.png" id="2_2as5r"]
+[ext_resource type="AudioStream" uid="uid://db2oli30e2s8j" path="res://sound/SFX/Fruit/collect.ogg" id="3_8t8tk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t8tk"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1ua4"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4wsa"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw4rs"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njxac"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uim3q"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2y6n"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1trw6"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am42g"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xnif"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju6na"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je0j1"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bene"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bcaq"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34olv"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd7xc"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(480, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgjpr"]
+atlas = ExtResource("2_2as5r")
+region = Rect2(512, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qgvx4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t8tk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1ua4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4wsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hw4rs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njxac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uim3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2y6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1trw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_am42g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xnif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju6na")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_je0j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bene")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bcaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34olv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd7xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgjpr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 40.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfkog"]
+size = Vector2(40, 40)
+
+[node name="Food" type="Area2D" groups=["Food"]]
+script = ExtResource("1_qgvx4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 5)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_qgvx4")
+animation = &"idle"
+frame_progress = 0.9783971
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sfkog")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_8t8tk")
+bus = &"SFX"

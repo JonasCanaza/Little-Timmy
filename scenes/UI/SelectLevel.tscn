@@ -1,0 +1,131 @@
+[gd_scene load_steps=21 format=3 uid="uid://bdqueap8yi5wl"]
+
+[ext_resource type="Script" uid="uid://1rne0qlqpgtg" path="res://scenes/UI/SelectLevel.gd" id="1_d3wn3"]
+[ext_resource type="PackedScene" uid="uid://c7cdkakafe487" path="res://scenes/Levels/Level_1.tscn" id="2_dgu63"]
+[ext_resource type="FontFile" uid="uid://k6x6nklpckjk" path="res://resources/Font/Playgum.ttf" id="2_nu1rb"]
+[ext_resource type="Texture2D" uid="uid://bondxc0rdnjr0" path="res://resources/Button/normalButton.png" id="3_sfsda"]
+[ext_resource type="PackedScene" uid="uid://c7cdkakafe487" path="res://scenes/Levels/Level_1.tscn" id="3_xp5w3"]
+[ext_resource type="PackedScene" uid="uid://bucwdl45hciul" path="res://scenes/Levels/Level_3.tscn" id="4_4nlq3"]
+[ext_resource type="Texture2D" uid="uid://5tnn220x844y" path="res://resources/Button/pressedButton.png" id="4_d518b"]
+[ext_resource type="Texture2D" uid="uid://dsyegvchduoq4" path="res://resources/Button/hoverButton.png" id="5_6yt1j"]
+[ext_resource type="Texture2D" uid="uid://skc1wvjfqjpo" path="res://resources/Button/normalBigButton.png" id="6_d518b"]
+[ext_resource type="Texture2D" uid="uid://dux0tp50rbnx7" path="res://resources/Button/pressedBigButton.png" id="7_6yt1j"]
+[ext_resource type="Texture2D" uid="uid://dtypctmqujavx" path="res://resources/Button/hoverBigButton.png" id="8_6yt1j"]
+[ext_resource type="AudioStream" uid="uid://b7uk23lnxxlga" path="res://sound/SFX/Button/pressed.ogg" id="9_hi6yv"]
+[ext_resource type="AudioStream" uid="uid://gbfjl6wynaa" path="res://sound/SFX/Button/hover.ogg" id="10_6ddcy"]
+
+[sub_resource type="Theme" id="Theme_vhthp"]
+default_font = ExtResource("2_nu1rb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sh3q5"]
+texture = ExtResource("3_sfsda")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcpqa"]
+texture = ExtResource("4_d518b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8juw"]
+texture = ExtResource("5_6yt1j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1um43"]
+texture = ExtResource("6_d518b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_umera"]
+texture = ExtResource("7_6yt1j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t24d3"]
+texture = ExtResource("8_6yt1j")
+
+[node name="SelectLevel" type="CanvasLayer"]
+script = ExtResource("1_d3wn3")
+level_1_scene = ExtResource("2_dgu63")
+level_2_scene = ExtResource("3_xp5w3")
+level_3_scene = ExtResource("4_4nlq3")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 450.5
+offset_top = 15.0
+offset_right = 829.5
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nu1rb")
+theme_override_font_sizes/font_size = 50
+text = "Select a level"
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(250, 75)
+offset_left = 490.0
+offset_top = 630.0
+offset_right = 790.0
+offset_bottom = 705.0
+focus_mode = 0
+theme = SubResource("Theme_vhthp")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxTexture_sh3q5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gcpqa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l8juw")
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 40.0
+offset_top = 260.0
+offset_right = 1240.0
+offset_bottom = 460.0
+theme_override_constants/separation = 175
+alignment = 1
+
+[node name="ButtonLevel_1" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nu1rb")
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxTexture_1um43")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_umera")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t24d3")
+text = "1"
+
+[node name="ButtonLevel_2" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nu1rb")
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxTexture_1um43")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_umera")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t24d3")
+text = "2"
+
+[node name="ButtonLevel_3" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nu1rb")
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxTexture_1um43")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_umera")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t24d3")
+text = "3"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_hi6yv")
+bus = &"SFX"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_6ddcy")
+bus = &"SFX"

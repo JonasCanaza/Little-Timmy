@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3gn2cdjo4meq"]
+
+[ext_resource type="Script" uid="uid://hool3wbbe40k" path="res://scenes/entities/Player.gd" id="1_g13of"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2m2ha"]
+radius = 25.0
+height = 80.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_g13of")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_2m2ha")
